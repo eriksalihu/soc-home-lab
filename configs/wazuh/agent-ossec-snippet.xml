@@ -1,0 +1,15 @@
+<!--
+  Add inside <ossec_config> in C:\Program Files (x86)\ossec-agent\ossec.conf on the Windows VM,
+  then restart the agent: Restart-Service -Name wazuh
+  Sends the Sysmon log and the PowerShell script block log to the Wazuh manager.
+-->
+<ossec_config>
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+  <localfile>
+    <location>Microsoft-Windows-PowerShell/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+</ossec_config>
