@@ -1,0 +1,58 @@
+<!--
+  Minimal Sysmon configuration for the soc-home-lab, written to match the lab's detection rules.
+  It is deliberately small so every line can be explained. For a production-grade starting point,
+  see the community configurations by SwiftOnSecurity and Olaf Hartong.
+
+  Install (elevated PowerShell on the Windows VM):  .\Sysmon64.exe -accepteula -i sysmonconfig.xml
+  Update after editing:                              .\Sysmon64.exe -c sysmonconfig.xml
+  Check the schema your Sysmon version supports:     .\Sysmon64.exe -s
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <CheckRevocation>False</CheckRevocation>
+  <EventFiltering>
+
+    <!-- Event 1: process creation. Log everything except a few noisy, trusted processes. -->
+    <RuleGroup name="ProcessCreate" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="is">C:\Windows\System32\conhost.exe</Image>
+        <Image condition="is">C:\Windows\System32\SearchIndexer.exe</Image>
+        <Image condition="is">C:\Windows\System32\backgroundTaskHost.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event 3: network connections, only from tools attackers often abuse. -->
+    <RuleGroup name="NetworkConnect" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\certutil.exe</Image>
+        <Image condition="end with">\rundll32.exe</Image>
+        <Image condition="end with">\mshta.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- Event 10: process access, only when the target is LSASS (credential dumping). -->
+    <RuleGroup name="ProcessAccess" groupRelation="or">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="end with">\lsass.exe</TargetImage>
+      </ProcessAccess>
+    </RuleGroup>
+
+    <!-- Event 11: files created in Startup folders (persistence). -->
+    <RuleGroup name="FileCreate" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Events 12-14: registry changes to Run and RunOnce keys (persistence). -->
+    <RuleGroup name="RegistryEvent" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\Software\Microsoft\Windows\CurrentVersion\Run\</TargetObject>
+        <TargetObject condition="contains">\Software\Microsoft\Windows\CurrentVersion\RunOnce\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+  </EventFiltering>
+</Sysmon>
