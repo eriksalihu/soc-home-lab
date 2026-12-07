@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-01T10:00:05.000+0000", "rule": {"id": "100100", "level": 12, "description": "Lab: PowerShell started with an encoded command line", "mitre": {"id": ["T1059.001"]}}, "agent": {"name": "win11-lab"}, "data": {"win": {"eventdata": {"image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "commandLine": "powershell.exe -enc VwByAGkAdABlAC0ASABvAHMAdAAgAGgAaQA="}}}}
+{"timestamp": "2026-12-01T10:02:11.000+0000", "rule": {"id": "100104", "level": 10, "description": "Lab: local user account created with net user /add", "mitre": {"id": ["T1136.001"]}}, "agent": {"name": "win11-lab"}}
+{"timestamp": "2026-12-01T10:02:12.000+0000", "rule": {"id": "90001", "level": 8, "description": "Synthetic example: built-in rule for account creation"}, "agent": {"name": "win11-lab"}}
+{"timestamp": "2026-12-01T10:05:40.000+0000", "rule": {"id": "100102", "level": 10, "description": "Lab: value written to a Run or RunOnce registry key (persistence)", "mitre": {"id": "T1547.001"}}, "agent": {"name": "win11-lab"}}
+{"timestamp": "2026-12-01T09:58:00.000+0000", "rule": {"id": "90002", "level": 3, "description": "Synthetic example: SSH login success"}, "agent": {"name": "ubuntu-lab"}}
+not json
