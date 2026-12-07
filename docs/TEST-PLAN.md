@@ -22,7 +22,7 @@ Choose the test number from the `-ShowDetailsBrief` list: pick one whose command
 | 4 | T1053.005 Scheduled Task | A test that runs `schtasks /create` | 1 | 100103 | | | |
 | 5 | T1136.001 Local Account | A test that runs `net user <name> <password> /add` | 1 | 100104 | | | Also check the built-in Windows Security rules for event 4720 |
 | 6 | T1105 Ingress Tool Transfer | A test that downloads a file with `certutil -urlcache` | 1 | 100105 | | | |
-| 7 | T1070.001 Clear Windows Event Logs | A test that runs `wevtutil cl` | none (Security event 1102) | built-in Wazuh rule | | | No custom rule: record which built-in rule fired |
+| 7 | T1685.005 Clear Windows Event Logs (formerly T1070.001; Atomic Red Team may still list it under the old ID) | A test that runs `wevtutil cl` | none (Security event 1102) | built-in Wazuh rule | | | No custom rule: record which built-in rule fired |
 
 ## How to record a result
 
